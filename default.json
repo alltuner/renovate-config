@@ -1,9 +1,10 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "All Tuner's shared Renovate preset: weekly updates, non-major library updates in one pull request, security fixes at once",
+  "description": "All Tuner's shared Renovate preset: weekly updates, non-major library and GitHub Actions updates grouped, actions pinned to commits, security fixes at once",
   "extends": [
     "config:recommended",
-    "schedule:weekly"
+    "schedule:weekly",
+    "helpers:pinGitHubActionDigestsToSemver"
   ],
   "labels": [
     "dependencies"
@@ -67,6 +68,29 @@
       ],
       "groupName": "library updates",
       "groupSlug": "library-updates"
+    },
+    {
+      "description": "GitHub Actions pins, digest updates, minor and patch updates land together in one weekly pull request",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "pin",
+        "pinDigest",
+        "digest",
+        "minor",
+        "patch"
+      ],
+      "groupName": "GitHub Actions",
+      "groupSlug": "github-actions"
+    },
+    {
+      "description": "A new GitHub Actions release waits 7 days before Renovate proposes it. Only version refs wait: a branch ref such as `stable` has no release timestamp, so its digest updates would wait forever",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchCurrentValue": "/^v?\\d/",
+      "minimumReleaseAge": "7 days"
     }
   ]
 }
