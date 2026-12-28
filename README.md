@@ -12,7 +12,7 @@ The shared [Renovate](https://docs.renovatebot.com/) preset for All Tuner's repo
   - Docker images and digests, Compose services and every other non-library manager
   - `granian`, the application server, and the `python` and `uv` versions
 - Pins GitHub Actions to full commit SHAs, with the exact version in a comment (`helpers:pinGitHubActionDigestsToSemver`). Their pins, digest updates, minor and patch updates land in one weekly pull request, `GitHub Actions`. Majors stay separate.
-- Waits 7 days after a GitHub Actions release before it proposes it. Only version refs wait. A branch ref such as `dtolnay/rust-toolchain@stable` or `pypa/gh-action-pypi-publish@release/v1` has no release timestamp, so it is pinned and its digest updates come without the wait.
+- Waits 7 days after a GitHub Actions release before it proposes it. Only major, minor and patch updates of version refs wait. Pins and the digest updates of a branch ref such as `dtolnay/rust-toolchain@stable` have no release timestamp, so they come without the wait. A pin runs the same code as the tag it replaces.
 - Opens a weekly lock file maintenance pull request.
 - Opens security fixes at once, outside the schedule and the group (`vulnerabilityAlerts`, plus OSV alerts).
 - Labels every pull request `dependencies`.
@@ -24,7 +24,7 @@ Extend a tag of this repository in the project's `renovate.json`:
 ```json
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>alltuner/renovate-config#v1.1.0"]
+  "extends": ["github>alltuner/renovate-config#v1.2.0"]
 }
 ```
 
@@ -40,7 +40,7 @@ Validate before you open a pull request:
 bunx --package renovate renovate-config-validator --strict --no-global default.json
 ```
 
-After the merge, tag the new version (`v1.1.0`) and move each project to it.
+After the merge, tag the new version (`v1.2.0`) and move each project to it.
 
 ## License
 
