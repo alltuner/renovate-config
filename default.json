@@ -85,12 +85,29 @@
       "groupSlug": "github-actions"
     },
     {
-      "description": "A new GitHub Actions release waits 7 days before Renovate proposes it. Only version refs wait: a branch ref such as `stable` has no release timestamp, so its digest updates would wait forever",
+      "description": "A new GitHub Actions release waits 7 days before Renovate proposes it. Only releases of version refs wait. A pin, or a digest update of a branch ref such as `stable`, has no release timestamp and would wait forever. A pin also runs the same code as the tag it replaces",
       "matchManagers": [
         "github-actions"
       ],
       "matchCurrentValue": "/^v?\\d/",
+      "matchUpdateTypes": [
+        "major",
+        "minor",
+        "patch"
+      ],
       "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "A digest update of an exact version tag means the tag moved, which a release should never do. Renovate waits for approval on the dependency dashboard",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchCurrentValue": "/^v?\\d+\\.\\d+\\.\\d+/",
+      "matchUpdateTypes": [
+        "digest"
+      ],
+      "dependencyDashboardApproval": true,
+      "groupName": null
     }
   ]
 }
