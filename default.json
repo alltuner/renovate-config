@@ -96,6 +96,18 @@
         "patch"
       ],
       "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "A digest update of an exact version tag means the tag moved, which a release should never do. Renovate waits for approval on the dependency dashboard",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchCurrentValue": "/^v?\\d+\\.\\d+\\.\\d+/",
+      "matchUpdateTypes": [
+        "digest"
+      ],
+      "dependencyDashboardApproval": true,
+      "groupName": null
     }
   ]
 }

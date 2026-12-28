@@ -13,6 +13,7 @@ The shared [Renovate](https://docs.renovatebot.com/) preset for All Tuner's repo
   - `granian`, the application server, and the `python` and `uv` versions
 - Pins GitHub Actions to full commit SHAs, with the exact version in a comment (`helpers:pinGitHubActionDigestsToSemver`). Their pins, digest updates, minor and patch updates land in one weekly pull request, `GitHub Actions`. Majors stay separate.
 - Waits 7 days after a GitHub Actions release before it proposes it. Only major, minor and patch updates of version refs wait. Pins and the digest updates of a branch ref such as `dtolnay/rust-toolchain@stable` have no release timestamp, so they come without the wait. A pin runs the same code as the tag it replaces.
+- Holds a digest update of an exact version tag (`# v7.0.1`) for approval on the dependency dashboard, in its own branch: it means the tag moved, which a release never should.
 - Opens a weekly lock file maintenance pull request.
 - Opens security fixes at once, outside the schedule and the group (`vulnerabilityAlerts`, plus OSV alerts).
 - Labels every pull request `dependencies`.
