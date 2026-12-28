@@ -1,0 +1,72 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "All Tuner's shared Renovate preset: weekly updates, non-major library updates in one pull request, security fixes at once",
+  "extends": [
+    "config:recommended",
+    "schedule:weekly"
+  ],
+  "labels": [
+    "dependencies"
+  ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "* 0-3 * * 1"
+    ]
+  },
+  "vulnerabilityAlerts": {
+    "enabled": true
+  },
+  "osvVulnerabilityAlerts": true,
+  "packageRules": [
+    {
+      "description": "Patch updates of libraries land together in one weekly pull request",
+      "matchManagers": [
+        "bun",
+        "cargo",
+        "gomod",
+        "npm",
+        "pep621",
+        "pep723",
+        "pip-compile",
+        "pip_requirements",
+        "poetry"
+      ],
+      "matchUpdateTypes": [
+        "patch"
+      ],
+      "matchPackageNames": [
+        "!granian",
+        "!python",
+        "!uv"
+      ],
+      "groupName": "library updates",
+      "groupSlug": "library-updates"
+    },
+    {
+      "description": "Minor updates join the same pull request, except from a 0.x version, where a minor version can break",
+      "matchManagers": [
+        "bun",
+        "cargo",
+        "gomod",
+        "npm",
+        "pep621",
+        "pep723",
+        "pip-compile",
+        "pip_requirements",
+        "poetry"
+      ],
+      "matchUpdateTypes": [
+        "minor"
+      ],
+      "matchCurrentVersion": "!/^[~^=<>v ]*0\\./",
+      "matchPackageNames": [
+        "!granian",
+        "!python",
+        "!uv"
+      ],
+      "groupName": "library updates",
+      "groupSlug": "library-updates"
+    }
+  ]
+}
